@@ -1,0 +1,8 @@
+motion,method,jitter_acc_cm,mean_vel_cm,bone_len_std_cm,foot_penetration_cm,flattened_foot_joints,pelvis_y_range_cm,foot_skate_cm
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,raw,5.466,4.668,2.475,,,0.310,0.853
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,target(provided),5.616,4.771,2.490,0.000,201.000,30.745,0.853
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,bonus:1_outlier,5.374,4.629,2.478,,,0.310,0.853
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,bonus:2_smooth,2.281,3.845,2.461,,,0.317,0.614
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,bonus:3_bone,2.452,3.754,0.174,,,0.317,0.504
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,bonus:4_ground,2.520,3.839,0.174,0.000,0.000,28.503,0.504
+Yeonjun_sticky_challenge____yeonjun__txt__shorts,bonus:5_footlock,2.547,3.847,0.174,0.000,0.000,28.503,0.079
