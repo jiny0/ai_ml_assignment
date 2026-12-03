@@ -1,0 +1,24 @@
+# ---------- Unity (regenerated when the project is opened) ----------
+AI_ML_Unity_Final/UnityProject/[Ll]ibrary/
+AI_ML_Unity_Final/UnityProject/[Tt]emp/
+AI_ML_Unity_Final/UnityProject/[Oo]bj/
+AI_ML_Unity_Final/UnityProject/[Ll]ogs/
+AI_ML_Unity_Final/UnityProject/[Uu]ser[Ss]ettings/
+AI_ML_Unity_Final/UnityProject/*.csproj
+AI_ML_Unity_Final/UnityProject/*.sln
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.bak
+
+# ---------- Data ----------
+# YouTube source videos are not redistributed: run p1_create_raw_keypoints.py to download them again
+AI_ML_Python_Final/final_project/data/raw_videos/
+AI_ML_Python_Final/final_project/data/output/report_figs/video_frame.jpg
+
+# ---------- Editor / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
