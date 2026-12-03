@@ -11,6 +11,7 @@ YouTube 영상에서 MediaPipe BlazePose로 3D 관절 데이터를 추출하고,
 
 ```
 ai_ml_assignment/
+├── README.md
 ├── requirements.txt
 ├── AI_ML_Python_Final/final_project/
 │   ├── environment.yml                     # conda 환경 (선택)
@@ -22,9 +23,10 @@ ai_ml_assignment/
 │   │   └── p4_predict.py                   # 테스트 영상 분류 + Unity용 CSV 출력
 │   ├── utils/viser_test.py                 # 브라우저 3D 스켈레톤 뷰어 (viser)
 │   └── data/
-│       ├── raw_keypoints/                  # *.npz  (frame, landmark, x, y, z, visibility)
+│       ├── raw_keypoints/                  # *.npz  (frame, landmark, x, y, z, visibility), 학습 시 클래스별 폴더
+│       ├── test_keypoints/                 # 테스트(직접 촬영) 영상의 키포인트
 │       ├── processed/                      # *_raw.npy, *_target.npy, *_bonus.npy (T, 33, 3) + Unity CSV
-│       └── output/                         # 비교 그래프, bonus_metrics.csv
+│       └── output/                         # 비교 그래프, bonus_metrics.csv, 예측 결과 CSV
 └── AI_ML_Unity_Final/UnityProject/         # Unity 6 (6000.0.57f1) 시각화 프로젝트
 ```
 
@@ -82,7 +84,7 @@ python scripts/p1_2_post_processing.py --no-vis
 
 ## 3. Training (Final Project)
 
-`data/raw_keypoints/` 아래에 클래스별 폴더를 만들고 각 폴더에 `*.npz`(또는 후처리된 `*.npy`)를 넣습니다. 폴더 이름이 클래스 이름이 됩니다.
+`p1_create_raw_keypoints.py`로 추출한 `*.npz`를 `data/raw_keypoints/` 아래 클래스별 폴더로 옮깁니다(후처리된 `*.npy`도 가능). 폴더 이름이 클래스 이름이 됩니다.
 
 ```
 data/raw_keypoints/
@@ -98,16 +100,17 @@ python scripts/p3_train_mlp.py        # → checkpoints/best_mlp.pth
 
 - 클립: 30프레임 × 33관절 × 3좌표, stride 15
 - 학습/검증은 **영상 단위**로 분할 (같은 영상의 클립이 양쪽에 섞이지 않음)
+- `p3_train_mlp.py`는 클래스 3개 기준(`num_classes=3`)입니다. 클래스 수를 바꾸면 이 값도 함께 바꿉니다.
 
 ## 4. Demo
 
-**분류 실행**: `scripts/p4_predict.py`의 `INPUT_PATH`를 테스트 키포인트 파일로 바꾼 뒤 실행합니다.
+**분류 실행**: 테스트 영상의 키포인트를 `data/test_keypoints/` 아래에 두고, `scripts/p4_predict.py`의 `INPUT_PATH`를 그 파일로 바꾼 뒤 실행합니다.
 
 ```bash
 python scripts/p4_predict.py
 ```
 
-클래스별 확률과 예측 결과를 출력하고, 예측 라벨이 붙은 Unity용 CSV를 저장합니다.
+클래스별 확률과 예측 결과를 출력하고, 예측 라벨이 붙은 Unity용 CSV를 `data/output/{입력파일이름}_{예측클래스}.csv`로 저장합니다.
 
 **viser로 보기** (원본 vs 후처리 나란히 재생):
 
@@ -119,7 +122,7 @@ python -c "import numpy as np; from utils.viser_test import PoseViser; b='Yeonju
 
 1. Unity Hub에서 `AI_ML_Unity_Final/UnityProject`를 엽니다 (Unity 6000.0.57f1).
 2. `Assets/Scenes/BlazePose.unity` 씬을 엽니다.
-3. 후처리 CSV(`data/processed/*_bonus.csv`)를 `Assets/Data/csv/`에 복사합니다.
+3. 후처리 CSV(`data/processed/*_bonus.csv`)나 예측 결과 CSV(`data/output/*.csv`)를 `Assets/Data/csv/`에 복사합니다.
 4. `BlazeDataExtraction` 컴포넌트에서 CSV를 선택하고 재생합니다.
 
 ## 5. Results

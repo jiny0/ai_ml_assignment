@@ -9,5 +9,6 @@ mediapipe==0.10.21
 pytubefix==11.3.0
 viser==1.1.1
 tqdm==4.67.1
+# torch / torchvision: versions from the ai_ml conda env (p3_train_mlp, p4_predict, ex2_mnist)
 torch==2.8.0
 torchvision==0.23.0
