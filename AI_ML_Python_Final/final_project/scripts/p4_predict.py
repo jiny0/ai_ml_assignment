@@ -14,10 +14,14 @@ p4_predict.py — 처음 보는 영상으로 수어 문장을 예측하고 데�
   # 한 영상에 여러 문장 (data/test_segments.csv: video,class,start,end) → 구간마다 문장 판정
   python scripts/p4_predict.py --segments data/test_segments.csv --test-dir data/test_videos
 
+  # 영상 없이 저장된 테스트 키포인트로 같은 결과 재현 (데모 영상은 만들지 않음)
+  python scripts/p4_predict.py --segments data/test_segments.csv --from-keypoints
+
   옵션: --mirror (전면 카메라로 좌우 반전된 영상), --start/--end (초), --no-demo, --viser
 
 출력
   data/test_keypoints/{이름}.npz, {이름}_hands.npz        추출한 키포인트
+  data/test_keypoints/{이름}_meta.json                     fps·프레임 수·좌우 반전 (영상 없이 재현할 때 사용)
   data/output/predictions/{이름}_frames.csv                프레임별 클래스 확률·예측
   data/output/predictions/{이름}_timeline.png              시간에 따른 확률 그래프
   data/output/demo/{이름}_demo.mp4                         예측 라벨·확신도를 올린 데모 영상
@@ -82,7 +86,24 @@ def extract(video, name, mirror, start, end, with_hands):
     if with_hands:
         p1.extract_hand_keypoints(str(video), str(hand_path),
                                   start_sec=start, end_sec=end, mirror=mirror)
+    cap = cv2.VideoCapture(str(video))
+    meta = {"video": Path(video).name, "fps": cap.get(cv2.CAP_PROP_FPS) or 30.0,
+            "total_frames": int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
+            "width": int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
+            "height": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
+            "start": start, "end": end, "mirror": mirror}
+    cap.release()
+    with open(TEST_KP_DIR / f"{name}_meta.json", "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2, ensure_ascii=False)
     return pose_path, hand_path
+
+
+def load_meta(name):
+    path = TEST_KP_DIR / f"{name}_meta.json"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} 가 없습니다. 영상으로 한 번 실행해 키포인트를 만들어 주세요.")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def build_input(pose_path, hand_path, with_hands):
@@ -380,10 +401,12 @@ def run_test_dir(model, cfg, test_dir, mirror, demo):
     print(f"saved → {TEST_RESULT_DIR}")
 
 
-def run_segments(model, cfg, seg_csv, test_dir, mirror, demo):
+def run_segments(model, cfg, seg_csv, test_dir, mirror, demo, from_keypoints=False):
     """한 영상에 여러 문장이 이어지는 테스트: 영상 전체를 한 번 추출하고,
     test_segments.csv 의 정답 구간마다 학습과 같은 방식(stride 15 창 확률 평균)으로 문장을 판정한다.
-    데모는 영상 전체를 이어서 보여 주고, 정답 구간 밖은 '전환 구간'으로 표시한다(평가 제외)."""
+    데모는 영상 전체를 이어서 보여 주고, 정답 구간 밖은 '전환 구간'으로 표시한다(평가 제외).
+    from_keypoints=True 이면 영상 없이 data/test_keypoints/ 의 키포인트·정보 파일만으로 판정한다
+    (테스트 영상은 개인정보 때문에 저장소에 없음 → 재현용). 이때 데모 영상은 만들지 않는다."""
     names = cfg["class_names"]
     T = cfg["seq_length"]
     with_hands = "hands" in cfg["clips"]
@@ -392,13 +415,16 @@ def run_segments(model, cfg, seg_csv, test_dir, mirror, demo):
     for video_name, rows in segs.groupby("video", sort=False):
         video = Path(test_dir) / video_name
         name = video.stem
-        pose_path, hand_path = extract(video, name, mirror, None, None, with_hands)
+        if from_keypoints:
+            meta = load_meta(name)
+            pose_path, hand_path = TEST_KP_DIR / f"{name}.npz", TEST_KP_DIR / f"{name}_hands.npz"
+            mirror = meta["mirror"]
+        else:
+            pose_path, hand_path = extract(video, name, mirror, None, None, with_hands)
+            meta = load_meta(name)
         feats, frames = build_input(pose_path, hand_path, with_hands)
         _, _, frame_probs = predict_video(model, cfg, feats)
-        cap = cv2.VideoCapture(str(video))
-        fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        cap.release()
+        fps, total = meta["fps"], meta["total_frames"]
         full = to_full_frames(frame_probs, frames, total)
         labels = [None] * total
         print(f"\n[{name}] {total} frames, {fps:.1f} fps")
@@ -421,7 +447,7 @@ def run_segments(model, cfg, seg_csv, test_dir, mirror, demo):
                   f"| {', '.join(f'{c} {p:.2f}' for c, p in res['probs'].items())}")
         save_frame_csv(name, full, fps, names, labels)
         save_timeline(name, full, fps, names, labels)
-        if demo:
+        if demo and not from_keypoints:
             print(f"  demo → {render_demo(video, name, full, names, labels, mirror, None, None)}")
     n = len(names)
     seg_cm = p3.confusion([names.index(r["true"]) for r in results],
@@ -455,6 +481,8 @@ def main():
     parser.add_argument("--start", type=float, help="시작 초")
     parser.add_argument("--end", type=float, help="끝 초")
     parser.add_argument("--segments", help="정답 구간 CSV (video,class,start,end) — --test-dir 의 영상에 적용")
+    parser.add_argument("--from-keypoints", action="store_true",
+                        help="--segments 와 함께: 영상 없이 data/test_keypoints/ 로 판정 (재현용)")
     parser.add_argument("--no-demo", action="store_true", help="데모 영상 만들지 않기")
     parser.add_argument("--viser", action="store_true", help="viser로 3D 재생")
     args = parser.parse_args()
@@ -462,7 +490,7 @@ def main():
     model, cfg = load_model()
     if args.segments:
         run_segments(model, cfg, args.segments, args.test_dir or ROOT / "data" / "test_videos",
-                     args.mirror, not args.no_demo)
+                     args.mirror, not args.no_demo, args.from_keypoints)
     elif args.test_dir:
         run_test_dir(model, cfg, args.test_dir, args.mirror, not args.no_demo)
     elif args.video:

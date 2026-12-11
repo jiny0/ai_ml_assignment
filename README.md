@@ -130,8 +130,8 @@ python scripts/p3_train_mlp.py --cv --norm --joints none --dominant --clips all_
 # ③-b 최종 모델 학습 (모든 구간) → checkpoints/final_model.pth, final_config.json
 python scripts/p3_train_mlp.py --final --norm --joints none --dominant --clips all_clips_hands_T30.npz
 
-# ④ 테스트·데모 (아래 4장)
-python scripts/p4_predict.py --segments data/test_segments.csv --test-dir data/test_videos
+# ④ 테스트 결과 재현 (영상 없이 저장된 테스트 키포인트로, 아래 4장)
+python scripts/p4_predict.py --segments data/test_segments.csv --from-keypoints
 ```
 
 **학습 데이터** (`p1_create_raw_keypoints.py`의 `SIGN_SOURCES`, 출처는 [data/video_sources.md](AI_ML_Python_Final/final_project/data/video_sources.md))
@@ -171,6 +171,17 @@ python scripts/p4_predict.py --segments data/test_segments.csv --test-dir data/t
 
 테스트는 **직접 촬영한 영상만** 씁니다 (학습 영상과 사람·장소·카메라가 다름).
 
+> **테스트·데모 영상은 저장소에 없습니다** (촬영자 얼굴이 나오는 개인 영상, 과제 규정상 영상 미포함). 데모 영상은 E-class에 따로 제출했습니다.
+> 대신 테스트 영상에서 뽑은 **키포인트와 정보 파일**(`data/test_keypoints/{이름}.npz`, `{이름}_hands.npz`, `{이름}_meta.json`: fps·프레임 수·좌우 반전)과 정답 구간(`data/test_segments.csv`)이 들어 있어, 아래 명령으로 **영상 없이 테스트 결과를 그대로 재현**할 수 있습니다.
+>
+> ```bash
+> python scripts/p4_predict.py --segments data/test_segments.csv --from-keypoints
+> ```
+>
+> → 문장 3/3, 클립 0.800, `results/test/` 혼동 행렬, `data/output/predictions/` 타임라인이 다시 만들어집니다 (데모 영상은 원본 영상이 있어야 만들 수 있어 건너뜀).
+
+아래는 새 영상으로 테스트하거나 데모 영상을 만드는 방법입니다.
+
 **① 한 영상에 여러 문장** (현재 테스트 방식): 영상을 `data/test_videos/`에 넣고, 문장 구간을 `data/test_segments.csv`에 적습니다.
 
 ```
@@ -191,7 +202,7 @@ python scripts/p4_predict.py --video data/test_videos/hello/my_hello.mp4 --label
 python scripts/p4_predict.py --test-dir data/test_videos        # data/test_videos/{클래스}/*.mp4 전체
 ```
 
-옵션: `--mirror` (전면 카메라처럼 좌우 반전된 영상), `--start` / `--end` (초), `--no-demo`, `--viser`
+옵션: `--mirror` (전면 카메라처럼 좌우 반전된 영상), `--start` / `--end` (초), `--no-demo`, `--viser`, `--from-keypoints` (①에서 영상 대신 저장된 키포인트 사용)
 
 **출력**
 | 파일 | 내용 |
