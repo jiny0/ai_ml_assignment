@@ -1,0 +1,512 @@
+[
+  {
+    "seed": 0,
+    "clip_acc": 0.43119266055045874,
+    "macro_recall": 0.41811388741213307,
+    "per_class_recall": {
+      "hello": 0.568,
+      "nice_to_meet_you": 0.37,
+      "please_regards": 0.316
+    },
+    "video_acc": 0.45,
+    "confusion": [
+      [
+        25,
+        3,
+        16
+      ],
+      [
+        14,
+        10,
+        3
+      ],
+      [
+        24,
+        2,
+        12
+      ]
+    ],
+    "per_video": [
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 2,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 4,
+        "clip_acc": 0.25
+      },
+      {
+        "video": "6J5oNZ131ds",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 9,
+        "clip_acc": 0.7777777777777778
+      },
+      {
+        "video": "8V8QfK9R8Lo",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 4,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 2,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 2,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "CaBt4EoDFAQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 4,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "DNJkQaRTuwA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 7,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "GcUPuwVRdFw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "LVJnz2YPhp8",
+        "true": "nice_to_meet_you",
+        "pred": "please_regards",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "LgJSXsn-agI",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "NF3lDJnONTs",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "O05D174FUjw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.4
+      },
+      {
+        "video": "RTeFbt5GSUE",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 10,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "XqKKCc5dAwU",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 15,
+        "clip_acc": 0.6666666666666666
+      },
+      {
+        "video": "cEw1osyQ-Ek",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 7,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "cquUC-P1QGw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "dEIVBu6DxCg",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 3,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "pLxvxWVDM4I",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 11,
+        "clip_acc": 0.2727272727272727
+      },
+      {
+        "video": "yiRfYfW71W8",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 1.0
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "clip_acc": 0.3761467889908257,
+    "macro_recall": 0.3750073837793136,
+    "per_class_recall": {
+      "hello": 0.591,
+      "nice_to_meet_you": 0.481,
+      "please_regards": 0.053
+    },
+    "video_acc": 0.45,
+    "confusion": [
+      [
+        26,
+        2,
+        16
+      ],
+      [
+        9,
+        13,
+        5
+      ],
+      [
+        23,
+        13,
+        2
+      ]
+    ],
+    "per_video": [
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 2,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 4,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "6J5oNZ131ds",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 9,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "8V8QfK9R8Lo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 4,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 2,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "nice_to_meet_you",
+        "pred": "please_regards",
+        "clips": 2,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "CaBt4EoDFAQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 4,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "DNJkQaRTuwA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 7,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "GcUPuwVRdFw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "LVJnz2YPhp8",
+        "true": "nice_to_meet_you",
+        "pred": "please_regards",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "LgJSXsn-agI",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "NF3lDJnONTs",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "O05D174FUjw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.2
+      },
+      {
+        "video": "RTeFbt5GSUE",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 10,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "XqKKCc5dAwU",
+        "true": "please_regards",
+        "pred": "nice_to_meet_you",
+        "clips": 15,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "cEw1osyQ-Ek",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 7,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "cquUC-P1QGw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 0.3333333333333333
+      },
+      {
+        "video": "dEIVBu6DxCg",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 3,
+        "clip_acc": 0.3333333333333333
+      },
+      {
+        "video": "pLxvxWVDM4I",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 11,
+        "clip_acc": 0.18181818181818182
+      },
+      {
+        "video": "yiRfYfW71W8",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 1.0
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "clip_acc": 0.30275229357798167,
+    "macro_recall": 0.3144308582905074,
+    "per_class_recall": {
+      "hello": 0.273,
+      "nice_to_meet_you": 0.407,
+      "please_regards": 0.263
+    },
+    "video_acc": 0.3,
+    "confusion": [
+      [
+        12,
+        11,
+        21
+      ],
+      [
+        11,
+        11,
+        5
+      ],
+      [
+        21,
+        7,
+        10
+      ]
+    ],
+    "per_video": [
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 2,
+        "clip_acc": 0.5
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 4,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "6J5oNZ131ds",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 9,
+        "clip_acc": 0.8888888888888888
+      },
+      {
+        "video": "8V8QfK9R8Lo",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 4,
+        "clip_acc": 0.25
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 2,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "nice_to_meet_you",
+        "pred": "please_regards",
+        "clips": 2,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "CaBt4EoDFAQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 4,
+        "clip_acc": 1.0
+      },
+      {
+        "video": "DNJkQaRTuwA",
+        "true": "hello",
+        "pred": "nice_to_meet_you",
+        "clips": 7,
+        "clip_acc": 0.2857142857142857
+      },
+      {
+        "video": "GcUPuwVRdFw",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "LVJnz2YPhp8",
+        "true": "nice_to_meet_you",
+        "pred": "please_regards",
+        "clips": 5,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "LgJSXsn-agI",
+        "true": "hello",
+        "pred": "nice_to_meet_you",
+        "clips": 3,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "NF3lDJnONTs",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 5,
+        "clip_acc": 0.2
+      },
+      {
+        "video": "O05D174FUjw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 5,
+        "clip_acc": 0.6
+      },
+      {
+        "video": "RTeFbt5GSUE",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 10,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "XqKKCc5dAwU",
+        "true": "please_regards",
+        "pred": "hello",
+        "clips": 15,
+        "clip_acc": 0.4
+      },
+      {
+        "video": "cEw1osyQ-Ek",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 7,
+        "clip_acc": 0.0
+      },
+      {
+        "video": "cquUC-P1QGw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 3,
+        "clip_acc": 0.3333333333333333
+      },
+      {
+        "video": "dEIVBu6DxCg",
+        "true": "nice_to_meet_you",
+        "pred": "hello",
+        "clips": 3,
+        "clip_acc": 0.3333333333333333
+      },
+      {
+        "video": "pLxvxWVDM4I",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 11,
+        "clip_acc": 0.09090909090909091
+      },
+      {
+        "video": "yiRfYfW71W8",
+        "true": "hello",
+        "pred": "please_regards",
+        "clips": 3,
+        "clip_acc": 0.0
+      }
+    ]
+  }
+]

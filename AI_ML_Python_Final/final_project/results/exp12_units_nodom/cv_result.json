@@ -1,0 +1,1247 @@
+[
+  {
+    "seed": 0,
+    "video_acc": 1.0,
+    "clip_acc": 0.7524752475247525,
+    "macro_recall": 0.7551030709766744,
+    "per_class_recall": {
+      "잘": 0.743,
+      "있다": 0.842,
+      "부탁": 0.652,
+      "만나다": 0.824,
+      "반갑다": 0.714
+    },
+    "word_clip_acc": null,
+    "confusion": [
+      [
+        113,
+        9,
+        18,
+        6,
+        6
+      ],
+      [
+        12,
+        64,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        45,
+        0,
+        18
+      ],
+      [
+        0,
+        0,
+        6,
+        42,
+        3
+      ],
+      [
+        4,
+        0,
+        8,
+        4,
+        40
+      ]
+    ],
+    "video_confusion": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        5
+      ]
+    ],
+    "per_video": [
+      {
+        "video": "yiRfYfW71W8",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 10,
+        "clip_acc": 0.8,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 7,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.001,
+          "nice_to_meet_you": -13.43,
+          "please_regards": -4.128
+        }
+      },
+      {
+        "video": "DNJkQaRTuwA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 22,
+        "clip_acc": 0.8181818181818182,
+        "unit_sequence": "잘 → 부탁 → 잘 → 있다",
+        "boundary_true": 9,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -0.197,
+          "nice_to_meet_you": -12.258,
+          "please_regards": -4.819
+        }
+      },
+      {
+        "video": "6J5oNZ131ds",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 28,
+        "clip_acc": 0.7857142857142857,
+        "unit_sequence": "부탁 → 잘 → 있다",
+        "boundary_true": 16,
+        "boundary_pred": 15,
+        "scores": {
+          "hello": -0.582,
+          "nice_to_meet_you": -11.782,
+          "please_regards": -6.008
+        }
+      },
+      {
+        "video": "LgJSXsn-agI",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 12,
+        "clip_acc": 0.4166666666666667,
+        "unit_sequence": "잘 → 있다 → 잘",
+        "boundary_true": 10,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -0.402,
+          "nice_to_meet_you": -11.84,
+          "please_regards": -7.312
+        }
+      },
+      {
+        "video": "pLxvxWVDM4I",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 34,
+        "clip_acc": 0.7058823529411765,
+        "unit_sequence": "부탁 → 만나다 → 잘 → 있다",
+        "boundary_true": 23,
+        "boundary_pred": 23,
+        "scores": {
+          "hello": -2.315,
+          "nice_to_meet_you": -9.373,
+          "please_regards": -5.308
+        }
+      },
+      {
+        "video": "cEw1osyQ-Ek",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 22,
+        "clip_acc": 0.9545454545454546,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 10,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -0.03,
+          "nice_to_meet_you": -11.732,
+          "please_regards": -3.111
+        }
+      },
+      {
+        "video": "dEIVBu6DxCg",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 10,
+        "clip_acc": 1.0,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 6,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -12.525,
+          "nice_to_meet_you": -0.027,
+          "please_regards": -11.967
+        }
+      },
+      {
+        "video": "NF3lDJnONTs",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 10,
+        "clip_acc": 0.4,
+        "unit_sequence": "만나다 → 잘",
+        "boundary_true": 4,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -7.002,
+          "nice_to_meet_you": -3.281,
+          "please_regards": -7.129
+        }
+      },
+      {
+        "video": "LVJnz2YPhp8",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 17,
+        "clip_acc": 0.7058823529411765,
+        "unit_sequence": "만나다 → 부탁 → 반갑다 → 부탁 → 반갑다",
+        "boundary_true": 8,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -5.894,
+          "nice_to_meet_you": -0.874,
+          "please_regards": -3.772
+        }
+      },
+      {
+        "video": "8V8QfK9R8Lo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 15,
+        "clip_acc": 0.8666666666666667,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 2,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -13.799,
+          "nice_to_meet_you": -0.001,
+          "please_regards": -13.206
+        }
+      },
+      {
+        "video": "CaBt4EoDFAQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 13,
+        "clip_acc": 0.6923076923076923,
+        "unit_sequence": "부탁 → 만나다 → 반갑다",
+        "boundary_true": 10,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -11.77,
+          "nice_to_meet_you": -0.968,
+          "please_regards": -10.458
+        }
+      },
+      {
+        "video": "cquUC-P1QGw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 10,
+        "clip_acc": 0.9,
+        "unit_sequence": "잘 → 부탁",
+        "boundary_true": 7,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -4.583,
+          "nice_to_meet_you": -12.657,
+          "please_regards": -0.0
+        }
+      },
+      {
+        "video": "GcUPuwVRdFw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 17,
+        "clip_acc": 0.9411764705882353,
+        "unit_sequence": "잘 → 부탁",
+        "boundary_true": 6,
+        "boundary_pred": 7,
+        "scores": {
+          "hello": -4.953,
+          "nice_to_meet_you": -9.958,
+          "please_regards": -0.07
+        }
+      },
+      {
+        "video": "XqKKCc5dAwU",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 46,
+        "clip_acc": 0.9130434782608695,
+        "unit_sequence": "잘 → 반갑다 → 부탁",
+        "boundary_true": 22,
+        "boundary_pred": 25,
+        "scores": {
+          "hello": -3.74,
+          "nice_to_meet_you": -9.755,
+          "please_regards": -0.14
+        }
+      },
+      {
+        "video": "RTeFbt5GSUE",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 32,
+        "clip_acc": 0.4375,
+        "unit_sequence": "반갑다 → 잘 → 부탁 → 잘 → 반갑다",
+        "boundary_true": 11,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -2.978,
+          "nice_to_meet_you": -6.139,
+          "please_regards": -2.68
+        }
+      },
+      {
+        "video": "O05D174FUjw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 16,
+        "clip_acc": 0.3125,
+        "unit_sequence": "부탁 → 잘 → 반갑다 → 부탁 → 반갑다",
+        "boundary_true": 6,
+        "boundary_pred": 1,
+        "scores": {
+          "hello": -6.296,
+          "nice_to_meet_you": -1.722,
+          "please_regards": -1.089
+        }
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 7,
+        "clip_acc": 0.7142857142857143,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 3,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.108,
+          "nice_to_meet_you": -12.944,
+          "please_regards": -2.57
+        }
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 13,
+        "clip_acc": 1.0,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 4,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -13.12,
+          "nice_to_meet_you": -0.013,
+          "please_regards": -12.809
+        }
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 9,
+        "clip_acc": 0.6666666666666666,
+        "unit_sequence": "잘 → 부탁 → 잘 → 있다",
+        "boundary_true": 4,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.491,
+          "nice_to_meet_you": -6.488,
+          "please_regards": -3.489
+        }
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 9,
+        "clip_acc": 1.0,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 7,
+        "boundary_pred": 7,
+        "scores": {
+          "hello": -10.745,
+          "nice_to_meet_you": -0.062,
+          "please_regards": -9.424
+        }
+      },
+      {
+        "video": "jPhoodbbESA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 16,
+        "clip_acc": 0.75,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 11,
+        "boundary_pred": 15,
+        "scores": {
+          "hello": -0.027,
+          "nice_to_meet_you": -12.052,
+          "please_regards": -0.784
+        }
+      },
+      {
+        "video": "y-67IHh-hbo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 16,
+        "clip_acc": 0.9375,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 7,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -0.086,
+          "nice_to_meet_you": -12.742,
+          "please_regards": -1.264
+        }
+      },
+      {
+        "video": "nPsvVnSWOdI",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 20,
+        "clip_acc": 0.6,
+        "unit_sequence": "부탁 → 만나다 → 반갑다 → 부탁",
+        "boundary_true": 10,
+        "boundary_pred": 9,
+        "scores": {
+          "hello": -9.747,
+          "nice_to_meet_you": -2.606,
+          "please_regards": -4.765
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "video_acc": 1.0,
+    "clip_acc": 0.7524752475247525,
+    "macro_recall": 0.7601740925203033,
+    "per_class_recall": {
+      "잘": 0.724,
+      "있다": 0.842,
+      "부탁": 0.681,
+      "만나다": 0.804,
+      "반갑다": 0.75
+    },
+    "word_clip_acc": null,
+    "confusion": [
+      [
+        110,
+        10,
+        14,
+        12,
+        6
+      ],
+      [
+        11,
+        64,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        47,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        3,
+        41,
+        7
+      ],
+      [
+        4,
+        0,
+        6,
+        4,
+        42
+      ]
+    ],
+    "video_confusion": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        5
+      ]
+    ],
+    "per_video": [
+      {
+        "video": "yiRfYfW71W8",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 10,
+        "clip_acc": 0.8,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 7,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.0,
+          "nice_to_meet_you": -13.772,
+          "please_regards": -4.43
+        }
+      },
+      {
+        "video": "DNJkQaRTuwA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 22,
+        "clip_acc": 0.8636363636363636,
+        "unit_sequence": "잘 → 부탁 → 잘 → 있다",
+        "boundary_true": 9,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -0.143,
+          "nice_to_meet_you": -12.577,
+          "please_regards": -4.785
+        }
+      },
+      {
+        "video": "6J5oNZ131ds",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 28,
+        "clip_acc": 0.7857142857142857,
+        "unit_sequence": "부탁 → 잘 → 있다",
+        "boundary_true": 16,
+        "boundary_pred": 15,
+        "scores": {
+          "hello": -0.35,
+          "nice_to_meet_you": -11.904,
+          "please_regards": -5.561
+        }
+      },
+      {
+        "video": "LgJSXsn-agI",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 12,
+        "clip_acc": 0.4166666666666667,
+        "unit_sequence": "잘 → 있다 → 잘",
+        "boundary_true": 10,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -0.505,
+          "nice_to_meet_you": -13.141,
+          "please_regards": -7.228
+        }
+      },
+      {
+        "video": "pLxvxWVDM4I",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 34,
+        "clip_acc": 0.7058823529411765,
+        "unit_sequence": "만나다 → 잘 → 있다",
+        "boundary_true": 23,
+        "boundary_pred": 23,
+        "scores": {
+          "hello": -1.941,
+          "nice_to_meet_you": -9.568,
+          "please_regards": -4.874
+        }
+      },
+      {
+        "video": "cEw1osyQ-Ek",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 22,
+        "clip_acc": 0.9090909090909091,
+        "unit_sequence": "잘 → 있다 → 잘 → 있다",
+        "boundary_true": 10,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -0.067,
+          "nice_to_meet_you": -12.939,
+          "please_regards": -3.527
+        }
+      },
+      {
+        "video": "dEIVBu6DxCg",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 10,
+        "clip_acc": 0.9,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 6,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -11.874,
+          "nice_to_meet_you": -0.069,
+          "please_regards": -11.56
+        }
+      },
+      {
+        "video": "NF3lDJnONTs",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 10,
+        "clip_acc": 0.4,
+        "unit_sequence": "만나다 → 잘",
+        "boundary_true": 4,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -6.262,
+          "nice_to_meet_you": -4.891,
+          "please_regards": -6.427
+        }
+      },
+      {
+        "video": "LVJnz2YPhp8",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 17,
+        "clip_acc": 0.8235294117647058,
+        "unit_sequence": "만나다 → 반갑다 → 부탁 → 반갑다 → 부탁 → 반갑다",
+        "boundary_true": 8,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -6.131,
+          "nice_to_meet_you": -0.519,
+          "please_regards": -4.012
+        }
+      },
+      {
+        "video": "8V8QfK9R8Lo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 15,
+        "clip_acc": 0.8666666666666667,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 2,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -13.111,
+          "nice_to_meet_you": -0.017,
+          "please_regards": -12.976
+        }
+      },
+      {
+        "video": "CaBt4EoDFAQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 13,
+        "clip_acc": 0.6923076923076923,
+        "unit_sequence": "부탁 → 만나다 → 반갑다",
+        "boundary_true": 10,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -11.472,
+          "nice_to_meet_you": -0.562,
+          "please_regards": -10.619
+        }
+      },
+      {
+        "video": "cquUC-P1QGw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 10,
+        "clip_acc": 0.9,
+        "unit_sequence": "잘 → 부탁",
+        "boundary_true": 7,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -4.192,
+          "nice_to_meet_you": -12.714,
+          "please_regards": -0.0
+        }
+      },
+      {
+        "video": "GcUPuwVRdFw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 17,
+        "clip_acc": 1.0,
+        "unit_sequence": "잘 → 부탁",
+        "boundary_true": 6,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -4.443,
+          "nice_to_meet_you": -10.543,
+          "please_regards": -0.063
+        }
+      },
+      {
+        "video": "XqKKCc5dAwU",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 46,
+        "clip_acc": 0.8695652173913043,
+        "unit_sequence": "잘 → 반갑다 → 부탁",
+        "boundary_true": 22,
+        "boundary_pred": 25,
+        "scores": {
+          "hello": -3.352,
+          "nice_to_meet_you": -9.982,
+          "please_regards": -0.195
+        }
+      },
+      {
+        "video": "RTeFbt5GSUE",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 32,
+        "clip_acc": 0.4375,
+        "unit_sequence": "반갑다 → 잘 → 부탁 → 잘 → 반갑다",
+        "boundary_true": 11,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -2.925,
+          "nice_to_meet_you": -5.8,
+          "please_regards": -2.839
+        }
+      },
+      {
+        "video": "O05D174FUjw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 16,
+        "clip_acc": 0.4375,
+        "unit_sequence": "부탁 → 반갑다 → 부탁",
+        "boundary_true": 6,
+        "boundary_pred": 1,
+        "scores": {
+          "hello": -7.178,
+          "nice_to_meet_you": -1.97,
+          "please_regards": -1.022
+        }
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 7,
+        "clip_acc": 0.8571428571428571,
+        "unit_sequence": "잘 → 있다 → 잘 → 있다",
+        "boundary_true": 3,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.184,
+          "nice_to_meet_you": -13.639,
+          "please_regards": -2.787
+        }
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 13,
+        "clip_acc": 1.0,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 4,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -12.805,
+          "nice_to_meet_you": -0.009,
+          "please_regards": -12.427
+        }
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 9,
+        "clip_acc": 0.4444444444444444,
+        "unit_sequence": "만나다 → 부탁 → 있다",
+        "boundary_true": 4,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -1.359,
+          "nice_to_meet_you": -6.119,
+          "please_regards": -4.216
+        }
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 9,
+        "clip_acc": 1.0,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 7,
+        "boundary_pred": 7,
+        "scores": {
+          "hello": -11.313,
+          "nice_to_meet_you": -0.073,
+          "please_regards": -9.946
+        }
+      },
+      {
+        "video": "jPhoodbbESA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 16,
+        "clip_acc": 0.75,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 11,
+        "boundary_pred": 15,
+        "scores": {
+          "hello": -0.016,
+          "nice_to_meet_you": -12.787,
+          "please_regards": -0.793
+        }
+      },
+      {
+        "video": "y-67IHh-hbo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 16,
+        "clip_acc": 0.875,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 7,
+        "boundary_pred": 9,
+        "scores": {
+          "hello": -0.033,
+          "nice_to_meet_you": -12.975,
+          "please_regards": -2.134
+        }
+      },
+      {
+        "video": "nPsvVnSWOdI",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 20,
+        "clip_acc": 0.6,
+        "unit_sequence": "반갑다 → 부탁 → 만나다 → 반갑다 → 부탁",
+        "boundary_true": 10,
+        "boundary_pred": 9,
+        "scores": {
+          "hello": -8.184,
+          "nice_to_meet_you": -2.253,
+          "please_regards": -5.581
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "video_acc": 1.0,
+    "clip_acc": 0.7673267326732673,
+    "macro_recall": 0.7648459383753501,
+    "per_class_recall": {
+      "잘": 0.77,
+      "있다": 0.855,
+      "부탁": 0.667,
+      "만나다": 0.765,
+      "반갑다": 0.768
+    },
+    "word_clip_acc": null,
+    "confusion": [
+      [
+        117,
+        9,
+        11,
+        9,
+        6
+      ],
+      [
+        11,
+        65,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        46,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        7,
+        39,
+        5
+      ],
+      [
+        5,
+        0,
+        5,
+        3,
+        43
+      ]
+    ],
+    "video_confusion": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        5
+      ]
+    ],
+    "per_video": [
+      {
+        "video": "yiRfYfW71W8",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 10,
+        "clip_acc": 0.8,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 7,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.001,
+          "nice_to_meet_you": -12.996,
+          "please_regards": -4.116
+        }
+      },
+      {
+        "video": "DNJkQaRTuwA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 22,
+        "clip_acc": 0.9090909090909091,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 9,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -0.096,
+          "nice_to_meet_you": -12.459,
+          "please_regards": -4.666
+        }
+      },
+      {
+        "video": "6J5oNZ131ds",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 28,
+        "clip_acc": 0.7857142857142857,
+        "unit_sequence": "부탁 → 잘 → 있다",
+        "boundary_true": 16,
+        "boundary_pred": 15,
+        "scores": {
+          "hello": -0.664,
+          "nice_to_meet_you": -11.411,
+          "please_regards": -5.711
+        }
+      },
+      {
+        "video": "LgJSXsn-agI",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 12,
+        "clip_acc": 0.4166666666666667,
+        "unit_sequence": "잘 → 있다 → 잘",
+        "boundary_true": 10,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -0.371,
+          "nice_to_meet_you": -12.014,
+          "please_regards": -7.411
+        }
+      },
+      {
+        "video": "pLxvxWVDM4I",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 34,
+        "clip_acc": 0.7352941176470589,
+        "unit_sequence": "잘 → 만나다 → 잘 → 있다",
+        "boundary_true": 23,
+        "boundary_pred": 23,
+        "scores": {
+          "hello": -1.366,
+          "nice_to_meet_you": -9.401,
+          "please_regards": -3.991
+        }
+      },
+      {
+        "video": "cEw1osyQ-Ek",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 22,
+        "clip_acc": 0.9545454545454546,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 10,
+        "boundary_pred": 11,
+        "scores": {
+          "hello": -0.025,
+          "nice_to_meet_you": -12.337,
+          "please_regards": -3.415
+        }
+      },
+      {
+        "video": "dEIVBu6DxCg",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 10,
+        "clip_acc": 0.9,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 6,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -11.801,
+          "nice_to_meet_you": -0.066,
+          "please_regards": -11.326
+        }
+      },
+      {
+        "video": "NF3lDJnONTs",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 10,
+        "clip_acc": 0.4,
+        "unit_sequence": "만나다 → 잘",
+        "boundary_true": 4,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -5.343,
+          "nice_to_meet_you": -4.412,
+          "please_regards": -5.387
+        }
+      },
+      {
+        "video": "LVJnz2YPhp8",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 17,
+        "clip_acc": 0.8235294117647058,
+        "unit_sequence": "만나다 → 부탁 → 반갑다",
+        "boundary_true": 8,
+        "boundary_pred": 9,
+        "scores": {
+          "hello": -6.819,
+          "nice_to_meet_you": -0.523,
+          "please_regards": -4.785
+        }
+      },
+      {
+        "video": "8V8QfK9R8Lo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 15,
+        "clip_acc": 0.8666666666666667,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 2,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -13.371,
+          "nice_to_meet_you": -0.002,
+          "please_regards": -13.017
+        }
+      },
+      {
+        "video": "CaBt4EoDFAQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 13,
+        "clip_acc": 0.6923076923076923,
+        "unit_sequence": "부탁 → 만나다 → 반갑다",
+        "boundary_true": 10,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -11.473,
+          "nice_to_meet_you": -0.726,
+          "please_regards": -10.807
+        }
+      },
+      {
+        "video": "cquUC-P1QGw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 10,
+        "clip_acc": 0.9,
+        "unit_sequence": "잘 → 부탁",
+        "boundary_true": 7,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -3.827,
+          "nice_to_meet_you": -12.97,
+          "please_regards": -0.001
+        }
+      },
+      {
+        "video": "GcUPuwVRdFw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 17,
+        "clip_acc": 1.0,
+        "unit_sequence": "잘 → 부탁",
+        "boundary_true": 6,
+        "boundary_pred": 6,
+        "scores": {
+          "hello": -4.579,
+          "nice_to_meet_you": -10.444,
+          "please_regards": -0.084
+        }
+      },
+      {
+        "video": "XqKKCc5dAwU",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 46,
+        "clip_acc": 0.9130434782608695,
+        "unit_sequence": "잘 → 반갑다 → 부탁",
+        "boundary_true": 22,
+        "boundary_pred": 25,
+        "scores": {
+          "hello": -4.027,
+          "nice_to_meet_you": -10.399,
+          "please_regards": -0.074
+        }
+      },
+      {
+        "video": "RTeFbt5GSUE",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 32,
+        "clip_acc": 0.4375,
+        "unit_sequence": "반갑다 → 잘 → 부탁 → 잘 → 반갑다",
+        "boundary_true": 11,
+        "boundary_pred": 31,
+        "scores": {
+          "hello": -2.089,
+          "nice_to_meet_you": -6.312,
+          "please_regards": -2.023
+        }
+      },
+      {
+        "video": "O05D174FUjw",
+        "true": "please_regards",
+        "pred": "please_regards",
+        "clips": 16,
+        "clip_acc": 0.3125,
+        "unit_sequence": "부탁 → 잘 → 반갑다 → 부탁 → 반갑다",
+        "boundary_true": 6,
+        "boundary_pred": 1,
+        "scores": {
+          "hello": -5.387,
+          "nice_to_meet_you": -1.684,
+          "please_regards": -1.121
+        }
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 7,
+        "clip_acc": 0.7142857142857143,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 3,
+        "boundary_pred": 5,
+        "scores": {
+          "hello": -0.095,
+          "nice_to_meet_you": -13.052,
+          "please_regards": -2.83
+        }
+      },
+      {
+        "video": "0I1M-_U3vXo",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 13,
+        "clip_acc": 0.9230769230769231,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 4,
+        "boundary_pred": 3,
+        "scores": {
+          "hello": -12.432,
+          "nice_to_meet_you": -0.021,
+          "please_regards": -11.898
+        }
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 9,
+        "clip_acc": 0.8888888888888888,
+        "unit_sequence": "잘 → 부탁 → 잘 → 있다",
+        "boundary_true": 4,
+        "boundary_pred": 4,
+        "scores": {
+          "hello": -0.356,
+          "nice_to_meet_you": -6.046,
+          "please_regards": -3.054
+        }
+      },
+      {
+        "video": "9Y4g6gCG-pQ",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 9,
+        "clip_acc": 1.0,
+        "unit_sequence": "만나다 → 반갑다",
+        "boundary_true": 7,
+        "boundary_pred": 7,
+        "scores": {
+          "hello": -9.799,
+          "nice_to_meet_you": -0.061,
+          "please_regards": -8.728
+        }
+      },
+      {
+        "video": "jPhoodbbESA",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 16,
+        "clip_acc": 0.75,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 11,
+        "boundary_pred": 15,
+        "scores": {
+          "hello": -0.021,
+          "nice_to_meet_you": -12.154,
+          "please_regards": -0.867
+        }
+      },
+      {
+        "video": "y-67IHh-hbo",
+        "true": "hello",
+        "pred": "hello",
+        "clips": 16,
+        "clip_acc": 0.9375,
+        "unit_sequence": "잘 → 있다",
+        "boundary_true": 7,
+        "boundary_pred": 8,
+        "scores": {
+          "hello": -0.065,
+          "nice_to_meet_you": -11.631,
+          "please_regards": -1.279
+        }
+      },
+      {
+        "video": "nPsvVnSWOdI",
+        "true": "nice_to_meet_you",
+        "pred": "nice_to_meet_you",
+        "clips": 20,
+        "clip_acc": 0.6,
+        "unit_sequence": "부탁 → 만나다 → 반갑다 → 부탁",
+        "boundary_true": 10,
+        "boundary_pred": 9,
+        "scores": {
+          "hello": -6.972,
+          "nice_to_meet_you": -2.695,
+          "please_regards": -5.217
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 0,
+    "val_videos": [
+      "9Y4g6gCG-pQ",
+      "LgJSXsn-agI",
+      "NF3lDJnONTs",
+      "XqKKCc5dAwU"
+    ],
+    "n_val_clips": 25,
+    "best_val_acc": 0.72,
+    "last_val_acc": 0.4
+  },
+  {
+    "seed": 1,
+    "val_videos": [
+      "0I1M-_U3vXo",
+      "8V8QfK9R8Lo",
+      "O05D174FUjw",
+      "cEw1osyQ-Ek"
+    ],
+    "n_val_clips": 18,
+    "best_val_acc": 0.4444444444444444,
+    "last_val_acc": 0.2777777777777778
+  },
+  {
+    "seed": 2,
+    "val_videos": [
+      "9Y4g6gCG-pQ",
+      "cEw1osyQ-Ek",
+      "cquUC-P1QGw",
+      "pLxvxWVDM4I"
+    ],
+    "n_val_clips": 23,
+    "best_val_acc": 0.6956521739130435,
+    "last_val_acc": 0.13043478260869565
+  },
+  {
+    "seed": 3,
+    "val_videos": [
+      "RTeFbt5GSUE",
+      "dEIVBu6DxCg",
+      "pLxvxWVDM4I",
+      "yiRfYfW71W8"
+    ],
+    "n_val_clips": 27,
+    "best_val_acc": 0.8148148148148148,
+    "last_val_acc": 0.5185185185185185
+  },
+  {
+    "seed": 4,
+    "val_videos": [
+      "6J5oNZ131ds",
+      "8V8QfK9R8Lo",
+      "9Y4g6gCG-pQ",
+      "RTeFbt5GSUE"
+    ],
+    "n_val_clips": 25,
+    "best_val_acc": 0.72,
+    "last_val_acc": 0.6
+  },
+  {
+    "seed": 5,
+    "val_videos": [
+      "0I1M-_U3vXo",
+      "6J5oNZ131ds",
+      "LgJSXsn-agI",
+      "RTeFbt5GSUE"
+    ],
+    "n_val_clips": 26,
+    "best_val_acc": 0.7307692307692307,
+    "last_val_acc": 0.46153846153846156
+  },
+  {
+    "seed": 6,
+    "val_videos": [
+      "9Y4g6gCG-pQ",
+      "CaBt4EoDFAQ",
+      "RTeFbt5GSUE",
+      "cEw1osyQ-Ek"
+    ],
+    "n_val_clips": 23,
+    "best_val_acc": 0.4782608695652174,
+    "last_val_acc": 0.21739130434782608
+  },
+  {
+    "seed": 7,
+    "val_videos": [
+      "0I1M-_U3vXo",
+      "XqKKCc5dAwU",
+      "dEIVBu6DxCg",
+      "pLxvxWVDM4I"
+    ],
+    "n_val_clips": 31,
+    "best_val_acc": 0.6129032258064516,
+    "last_val_acc": 0.25806451612903225
+  },
+  {
+    "seed": 8,
+    "val_videos": [
+      "DNJkQaRTuwA",
+      "NF3lDJnONTs",
+      "RTeFbt5GSUE",
+      "yiRfYfW71W8"
+    ],
+    "n_val_clips": 25,
+    "best_val_acc": 0.96,
+    "last_val_acc": 0.84
+  },
+  {
+    "seed": 9,
+    "val_videos": [
+      "8V8QfK9R8Lo",
+      "DNJkQaRTuwA",
+      "O05D174FUjw",
+      "yiRfYfW71W8"
+    ],
+    "n_val_clips": 19,
+    "best_val_acc": 0.6842105263157895,
+    "last_val_acc": 0.631578947368421
+  }
+]

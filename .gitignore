@@ -22,3 +22,8 @@ AI_ML_Python_Final/final_project/data/output/report_figs/video_frame.jpg
 .idea/
 .DS_Store
 Thumbs.db
+
+# Final Project: 영상은 GitHub에 올리지 않음 (키포인트만)
+AI_ML_Python_Final/final_project/data/test_videos/
+AI_ML_Python_Final/final_project/data/output/demo/
+*.mp4

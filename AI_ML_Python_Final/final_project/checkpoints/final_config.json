@@ -1,0 +1,21 @@
+{
+  "clips": "all_clips_hands_T30.npz",
+  "norm": true,
+  "joints": "none",
+  "dominant": true,
+  "model": "mlp",
+  "aug_copies": 0,
+  "seq_length": 30,
+  "num_features": 126,
+  "class_names": [
+    "hello",
+    "nice_to_meet_you",
+    "please_regards"
+  ],
+  "epochs": 30,
+  "lr": 0.001,
+  "batch_size": 16,
+  "train_clips": 123,
+  "train_videos": 21,
+  "train_acc": 1.0
+}
