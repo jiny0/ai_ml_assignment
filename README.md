@@ -15,7 +15,7 @@ YouTube 영상 → MediaPipe 3D 포즈(33) + 손가락(21×2) → 30프레임 �
 
 **결과 요약** (최종 모델 = Exp 11)
 - 원본 영상 단위 leave-one-video-out 교차검증 (21개 영상, 23구간, 시드 3개): **문장 정확도 1.000** (베이스라인 0.350), 클립 정확도 0.799 (베이스라인 0.312)
-- 직접 촬영한 테스트 영상 (학습에 없는 사람·장소): **문장 3/3 정답**, 클립 0.800
+- 직접 촬영한 테스트 영상 3개 (학습에 없는 사람·장소, 1개는 대각선 촬영): **문장 9/9 정답**, 클립 0.746
 
 ## Repository Structure
 
@@ -178,7 +178,7 @@ python scripts/p4_predict.py --segments data/test_segments.csv --from-keypoints
 > python scripts/p4_predict.py --segments data/test_segments.csv --from-keypoints
 > ```
 >
-> → 문장 3/3, 클립 0.800, `results/test/` 혼동 행렬, `data/output/predictions/` 타임라인이 다시 만들어집니다 (데모 영상은 원본 영상이 있어야 만들 수 있어 건너뜀).
+> → 문장 9/9, 클립 0.746, `results/test/` 혼동 행렬, `data/output/predictions/` 타임라인이 다시 만들어집니다 (데모 영상은 원본 영상이 있어야 만들 수 있어 건너뜀).
 
 아래는 새 영상으로 테스트하거나 데모 영상을 만드는 방법입니다.
 
@@ -189,10 +189,14 @@ video,class,start,end
 test1.mp4,hello,3,7
 test1.mp4,nice_to_meet_you,8,13
 test1.mp4,please_regards,14,19
+test2.mp4,hello,4,7
+...
 ```
 
 ```bash
 python scripts/p4_predict.py --segments data/test_segments.csv --test-dir data/test_videos
+# 데모 영상들을 하나로 이어 붙이기 (제출용 data/output/demo/final_demo.mp4)
+python scripts/p4_predict.py --segments data/test_segments.csv --test-dir data/test_videos --concat
 ```
 
 **② 영상 하나에 문장 하나**
@@ -278,17 +282,20 @@ python -c "import numpy as np; from utils.viser_test import PoseViser; b='Yeonju
 - 증강으로는 클립 정확도가 오르지 않았고, **수어자를 늘리자** 기존 구간까지 모두 맞혔습니다. 단어를 따로 한 영상을 이어 붙인 데이터는 실제 문장과 동작이 달라 해가 됐습니다.
 - 남은 클립 오류는 대부분 hello ↔ please_regards 사이이며 문장 앞부분에 몰립니다. 두 문장이 첫 동작 '잘'을 공유하기 때문입니다.
 
-**테스트 (직접 촬영, 최종 모델)**: 한 영상에 세 문장을 이어서 촬영 (후면 카메라, 1920×1080, 30 fps)
+**테스트 (직접 촬영, 최종 모델)**: 영상 3개, 각 영상에 세 문장을 이어서 촬영 (후면 카메라, 1920×1080, 30 fps). test1·test2는 정면, **test3은 대각선**에서 촬영.
 
-| 구간 | 정답 | 예측 | 확률 (hello / nice / regards) |
-|---|---|---|---|
-| 3–7초 | 안녕하세요 | 안녕하세요 ✔ | 0.69 / 0.00 / 0.31 |
-| 8–13초 | 만나서 반갑습니다 | 만나서 반갑습니다 ✔ | 0.02 / 0.80 / 0.18 |
-| 14–19초 | 잘 부탁드립니다 | 잘 부탁드립니다 ✔ | 0.11 / 0.01 / 0.87 |
+| 영상 | 안녕하세요 | 만나서 반갑습니다 | 잘 부탁드립니다 | 클립 정확도 |
+|---|---|---|---|---|
+| test1 정면 | ✔ 0.69 | ✔ 0.80 | ✔ 0.87 | 0.80 |
+| test2 정면 | ✔ 0.62 | ✔ 0.82 | ✔ 0.80 | 0.76 |
+| test3 대각선 | ✔ 0.44 (nice 0.43) | ✔ 0.90 | ✔ 0.58 (nice 0.42) | 0.67 |
 
-- 문장 3/3 정답, 클립 0.800
-- **실패 장면**: 안녕하세요 구간의 앞 약 1.5초('잘' 동작)는 잘 부탁드립니다로 예측하다가 '있다'가 나오자 바뀌고, 잘 부탁드립니다 구간의 앞부분은 반대로 안녕하세요로 예측합니다. 교차검증에서 본 공유 동작 문제가 처음 보는 영상에서도 그대로 나타납니다. → 문장 끝까지 본 뒤 판정하거나(현재 방식), 동작 단위로 라벨을 나누면(Exp 12) 해결됩니다.
+(숫자는 정답 클래스의 문장 확률)
 
-![test timeline](AI_ML_Python_Final/final_project/data/output/predictions/test1_timeline.png)
+- 문장 9/9 정답, 클립 0.746. 혼동 행렬: `results/test/`
+- **실패 장면 1 (정면)**: 안녕하세요 앞부분('잘' 동작)을 잘 부탁드립니다로, 잘 부탁드립니다 앞부분을 안녕하세요로 예측합니다. 두 문장이 첫 동작 '잘'을 공유하기 때문이며, 교차검증에서 본 문제와 같습니다. 문장 끝까지 본 뒤 판정하면(현재 방식) 맞습니다.
+- **실패 장면 2 (대각선)**: 정면과 다른 오류로, '부탁' 동작을 만나서 반갑습니다로 예측합니다(최대 92%). 안녕하세요는 0.44 vs 0.43으로 겨우 맞았습니다. 학습 영상이 모두 정면이라, 각도가 바뀌면 손 모양이 달라 보이고 손 검출률도 떨어집니다(0.67 → 0.52).
 
-**한계**: 학습 수어자 21명, please_regards 5구간으로 데이터가 적고, 테스트도 1명·1개 영상입니다. 창 단위 예측은 문장 앞부분에서 흔들리므로, 실시간으로 쓰려면 동작 단위 모델(Exp 12)처럼 순서를 보는 판정이 필요합니다.
+![test timeline](AI_ML_Python_Final/final_project/data/output/predictions/test3_timeline.png)
+
+**한계**: 학습 수어자 21명, please_regards 5구간으로 데이터가 적고, 테스트도 1명·3개 영상입니다. 학습 영상이 모두 정면이라 촬영 각도가 바뀌면 확신도가 크게 떨어집니다(대각선 영상). 창 단위 예측은 문장 앞부분에서 흔들리므로, 실시간으로 쓰려면 동작 단위 모델(Exp 12)처럼 순서를 보는 판정이 필요합니다.

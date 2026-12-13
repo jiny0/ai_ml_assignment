@@ -17,7 +17,11 @@ p4_predict.py — 처음 보는 영상으로 수어 문장을 예측하고 데�
   # 영상 없이 저장된 테스트 키포인트로 같은 결과 재현 (데모 영상은 만들지 않음)
   python scripts/p4_predict.py --segments data/test_segments.csv --from-keypoints
 
-  옵션: --mirror (전면 카메라로 좌우 반전된 영상), --start/--end (초), --no-demo, --viser
+  # 구간 모드의 데모 영상들을 CSV 순서대로 하나로 이어 붙이기 (제출용 데모)
+  python scripts/p4_predict.py --segments data/test_segments.csv --test-dir data/test_videos --concat
+
+  옵션: --mirror (전면 카메라로 좌우 반전된 영상), --start/--end (초), --no-demo, --viser,
+        --concat (구간 모드 데모를 data/output/demo/final_demo.mp4 로 이어 붙임)
 
 출력
   data/test_keypoints/{이름}.npz, {이름}_hands.npz        추출한 키포인트
@@ -25,6 +29,7 @@ p4_predict.py — 처음 보는 영상으로 수어 문장을 예측하고 데�
   data/output/predictions/{이름}_frames.csv                프레임별 클래스 확률·예측
   data/output/predictions/{이름}_timeline.png              시간에 따른 확률 그래프
   data/output/demo/{이름}_demo.mp4                         예측 라벨·확신도를 올린 데모 영상
+  data/output/demo/final_demo.mp4 (--concat)               위 데모들을 이어 붙인 제출용 영상
   data/output/{이름}_{예측클래스}.csv                       Unity 재생용 포즈 CSV
   results/test/ (폴더 모드)                                테스트 혼동 행렬·지표
 """
@@ -324,6 +329,47 @@ def render_demo(video, name, full_probs, class_names, label, mirror, start, end)
     return out_path
 
 
+def concat_demos(names, out_name="final_demo.mp4", card_sec=1.5):
+    """구간 모드로 만든 데모 영상들을 순서대로 이어 붙인다.
+    영상마다 앞에 짧은 제목 화면(테스트 영상 i/n)을 넣는다. 크기가 다르면 첫 영상에 맞춘다."""
+    from PIL import Image, ImageDraw, ImageFont
+    paths = [DEMO_DIR / f"{n}_demo.mp4" for n in names]
+    missing = [str(p) for p in paths if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"데모 영상이 없음: {missing}")
+    cap = cv2.VideoCapture(str(paths[0]))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    cap.release()
+    out_path = DEMO_DIR / out_name
+    writer = cv2.VideoWriter(str(out_path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H))
+    font = ImageFont.truetype(FONT_PATH, max(20, H // 12))
+    total = 0
+    for i, p in enumerate(paths, 1):
+        card = Image.new("RGB", (W, H), (25, 25, 25))
+        d = ImageDraw.Draw(card)
+        text = f"테스트 영상 {i}/{len(paths)}"
+        d.text(((W - font.getlength(text)) / 2, (H - font.size) / 2), text,
+               font=font, fill=(230, 230, 230))
+        card = cv2.cvtColor(np.asarray(card), cv2.COLOR_RGB2BGR)
+        for _ in range(int(card_sec * fps)):
+            writer.write(card)
+            total += 1
+        cap = cv2.VideoCapture(str(p))
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            if frame.shape[:2] != (H, W):
+                frame = cv2.resize(frame, (W, H))
+            writer.write(frame)
+            total += 1
+        cap.release()
+    writer.release()
+    print(f"concat → {out_path} ({total / fps:.1f}s, {len(paths)}개 영상)")
+    return out_path
+
+
 # ---------------------------------------------------------------------------
 def run_one(model, cfg, video, label=None, mirror=False, start=None, end=None,
             demo=True, viser=False):
@@ -401,7 +447,8 @@ def run_test_dir(model, cfg, test_dir, mirror, demo):
     print(f"saved → {TEST_RESULT_DIR}")
 
 
-def run_segments(model, cfg, seg_csv, test_dir, mirror, demo, from_keypoints=False):
+def run_segments(model, cfg, seg_csv, test_dir, mirror, demo, from_keypoints=False,
+                 concat=False):
     """한 영상에 여러 문장이 이어지는 테스트: 영상 전체를 한 번 추출하고,
     test_segments.csv 의 정답 구간마다 학습과 같은 방식(stride 15 창 확률 평균)으로 문장을 판정한다.
     데모는 영상 전체를 이어서 보여 주고, 정답 구간 밖은 '전환 구간'으로 표시한다(평가 제외).
@@ -470,6 +517,8 @@ def run_segments(model, cfg, seg_csv, test_dir, mirror, demo, from_keypoints=Fal
     print(f"\nTEST sentence acc {summary['sentence_acc']:.3f} | clip acc {summary['clip_acc']:.3f}")
     print("clip confusion (rows=true):", names, "\n", clip_cm)
     print(f"saved → {TEST_RESULT_DIR}")
+    if concat and demo and not from_keypoints:
+        concat_demos([Path(v).stem for v in segs["video"].unique()])
 
 
 def main():
@@ -484,13 +533,15 @@ def main():
     parser.add_argument("--from-keypoints", action="store_true",
                         help="--segments 와 함께: 영상 없이 data/test_keypoints/ 로 판정 (재현용)")
     parser.add_argument("--no-demo", action="store_true", help="데모 영상 만들지 않기")
+    parser.add_argument("--concat", action="store_true",
+                        help="--segments 와 함께: 데모 영상들을 final_demo.mp4 로 이어 붙이기")
     parser.add_argument("--viser", action="store_true", help="viser로 3D 재생")
     args = parser.parse_args()
 
     model, cfg = load_model()
     if args.segments:
         run_segments(model, cfg, args.segments, args.test_dir or ROOT / "data" / "test_videos",
-                     args.mirror, not args.no_demo, args.from_keypoints)
+                     args.mirror, not args.no_demo, args.from_keypoints, args.concat)
     elif args.test_dir:
         run_test_dir(model, cfg, args.test_dir, args.mirror, not args.no_demo)
     elif args.video:

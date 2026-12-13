@@ -1,38 +1,38 @@
 {
   "sentence_acc": 1.0,
-  "clip_acc": 0.8,
+  "clip_acc": 0.7464788732394366,
   "sentence_confusion": [
     [
-      1,
+      3,
       0,
       0
     ],
     [
       0,
-      1,
+      3,
       0
     ],
     [
       0,
       0,
-      1
+      3
     ]
   ],
   "clip_confusion": [
     [
-      5,
-      0,
-      2
-    ],
-    [
-      0,
-      7,
-      2
+      10,
+      2,
+      5
     ],
     [
       1,
-      0,
-      8
+      24,
+      4
+    ],
+    [
+      3,
+      3,
+      19
     ]
   ],
   "mirror": false,
@@ -107,6 +107,142 @@
       ],
       "clip_acc": 0.8888888888888888,
       "frame_acc": 0.8266666666666667
+    },
+    {
+      "video": "test2",
+      "segment": "4-7s",
+      "true": "hello",
+      "pred": "hello",
+      "probs": {
+        "hello": 0.6208000183105469,
+        "nice_to_meet_you": 0.009600000455975533,
+        "please_regards": 0.36959999799728394
+      },
+      "clip_preds": [
+        "please_regards",
+        "hello",
+        "please_regards",
+        "hello",
+        "hello"
+      ],
+      "clip_acc": 0.6,
+      "frame_acc": 0.6666666666666666
+    },
+    {
+      "video": "test2",
+      "segment": "10-16s",
+      "true": "nice_to_meet_you",
+      "pred": "nice_to_meet_you",
+      "probs": {
+        "hello": 0.0015999999595806003,
+        "nice_to_meet_you": 0.8217999935150146,
+        "please_regards": 0.17649999260902405
+      },
+      "clip_preds": [
+        "please_regards",
+        "please_regards",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you"
+      ],
+      "clip_acc": 0.8181818181818182,
+      "frame_acc": 0.7777777777777778
+    },
+    {
+      "video": "test2",
+      "segment": "17-22s",
+      "true": "please_regards",
+      "pred": "please_regards",
+      "probs": {
+        "hello": 0.17949999868869781,
+        "nice_to_meet_you": 0.01759999990463257,
+        "please_regards": 0.8029000163078308
+      },
+      "clip_preds": [
+        "hello",
+        "hello",
+        "please_regards",
+        "please_regards",
+        "please_regards",
+        "please_regards",
+        "please_regards",
+        "please_regards",
+        "please_regards"
+      ],
+      "clip_acc": 0.7777777777777778,
+      "frame_acc": 0.8
+    },
+    {
+      "video": "test3",
+      "segment": "4-7s",
+      "true": "hello",
+      "pred": "hello",
+      "probs": {
+        "hello": 0.4438000023365021,
+        "nice_to_meet_you": 0.42809998989105225,
+        "please_regards": 0.1281999945640564
+      },
+      "clip_preds": [
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "please_regards",
+        "hello",
+        "hello"
+      ],
+      "clip_acc": 0.4,
+      "frame_acc": 0.5222222222222223
+    },
+    {
+      "video": "test3",
+      "segment": "10-15s",
+      "true": "nice_to_meet_you",
+      "pred": "nice_to_meet_you",
+      "probs": {
+        "hello": 0.07209999859333038,
+        "nice_to_meet_you": 0.8988000154495239,
+        "please_regards": 0.029100000858306885
+      },
+      "clip_preds": [
+        "hello",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you"
+      ],
+      "clip_acc": 0.8888888888888888,
+      "frame_acc": 0.9133333333333333
+    },
+    {
+      "video": "test3",
+      "segment": "16-20s",
+      "true": "please_regards",
+      "pred": "please_regards",
+      "probs": {
+        "hello": 0.001500000013038516,
+        "nice_to_meet_you": 0.41940000653266907,
+        "please_regards": 0.579200029373169
+      },
+      "clip_preds": [
+        "please_regards",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "nice_to_meet_you",
+        "please_regards",
+        "please_regards",
+        "please_regards"
+      ],
+      "clip_acc": 0.5714285714285714,
+      "frame_acc": 0.5833333333333334
     }
   ]
 }
